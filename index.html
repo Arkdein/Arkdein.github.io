@@ -17,7 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkdein.github.io/og-image.png">
 <meta name="theme-color" content="#14181D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23E8673C'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%2314181D' font-family='serif' font-weight='700'%3E%E8%AF%AD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
   (function () {
     var lang = null;
@@ -37,7 +39,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Nunito:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ground: #14181D;
@@ -248,6 +250,13 @@
   .about h2 .acc-en { font-size: 0.7em; }
   .about p { margin: 0; color: var(--text-2); }
   .about .contact { font-weight: 600; color: var(--accent); font-size: 17px; overflow-wrap: anywhere; }
+  .seal.mark { background: none; border-radius: 0; }
+  .seal.mark svg { width: 40px; height: 40px; display: block; }
+  .maker { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); align-self: flex-start; }
+  .maker:hover .maker-en { color: var(--text); }
+  .maker-zh { font-family: var(--serif-zh); font-weight: 900; font-size: 20px; letter-spacing: 0.04em; line-height: 1.1; }
+  .maker-en { font-family: Nunito, var(--display); font-weight: 600; font-size: 14px; letter-spacing: 0.1em; color: var(--muted); }
+  .maker > span { display: flex; flex-direction: column; }
   .fine { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
   .fine a { color: var(--muted); }
 
@@ -261,7 +270,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <span class="seal" aria-hidden="true">语</span>
+      <span class="seal mark"><svg width="40" height="40" viewBox="10 7 80 80" aria-hidden="true" focusable="false"><mask id="ad-h" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="20" r="14"/><circle cx="76" cy="65" r="14"/><circle cx="24" cy="65" r="14"/></mask><circle cx="50" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="7" mask="url(#ad-h)"/><circle cx="50" cy="50" r="5" fill="var(--text)"/><circle cx="50" cy="20" r="10" fill="#D0574A"/><circle cx="76" cy="65" r="10" fill="#5C8FD6"/><circle cx="24" cy="65" r="10" fill="#6DBE9B"/></svg></span>
       <span class="brand-name l-en" lang="en"><strong>Languages AI Lab</strong><span lang="zh-Hans">语文 AI 实验室</span></span>
       <span class="brand-name l-zh" lang="zh-Hans"><strong class="zh-strong">语文 AI 实验室</strong><span lang="en">Languages AI Lab</span></span>
     </a>
@@ -583,6 +592,7 @@
         <a class="contact" href="mailto:hoon_yao_tong_randall@moe.edu.sg?subject=Languages%20AI%20Lab%20collaboration">hoon_yao_tong_randall@moe.edu.sg</a>
       </div>
     </div>
+    <a class="maker" href="https://github.com/Arkdein" aria-label="元鼎 · arkdein on GitHub"><svg width="36" height="36" viewBox="10 7 80 80" aria-hidden="true" focusable="false"><mask id="ad-f" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="20" r="14"/><circle cx="76" cy="65" r="14"/><circle cx="24" cy="65" r="14"/></mask><circle cx="50" cy="50" r="30" fill="none" stroke="var(--text)" stroke-width="7" mask="url(#ad-f)"/><circle cx="50" cy="50" r="5" fill="var(--text)"/><circle cx="50" cy="20" r="10" fill="#D0574A"/><circle cx="76" cy="65" r="10" fill="#5C8FD6"/><circle cx="24" cy="65" r="10" fill="#6DBE9B"/></svg><span><span class="maker-zh" lang="zh-Hans">元鼎</span><span class="maker-en" lang="en">arkdein</span></span></a>
     <p class="fine l-en" lang="en">© 2026 · Source code at <a href="https://github.com/Arkdein">github.com/Arkdein</a> · Hosted on GitHub Pages</p><p class="fine l-zh" lang="zh-Hans">© 2026 · 源代码：<a href="https://github.com/Arkdein">github.com/Arkdein</a> · 由 GitHub Pages 托管</p>
   </div>
 </footer>
