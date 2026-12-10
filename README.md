@@ -1,6 +1,6 @@
 # 语文 AI 实验室 · Languages AI Lab
 
-Landing page for Randall's classroom web tools at River Valley High School. It links to each tool where it already lives; the tools themselves are not moved or copied here.
+Landing page for Randall's (元鼎 · arkdein) classroom web tools. It links to each tool where it already lives; the tools themselves are not moved or copied here.
 
 | Tool | Live app | Repository |
 |---|---|---|
