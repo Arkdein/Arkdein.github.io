@@ -51,6 +51,8 @@
     --faint: #8A949F;
     --accent: #E8673C;
     --accent-line: #E8673C80;
+    --accent-soft: #C2B1A4;
+    --ground-alt: #171B21;
     --live: #8FD9BA;
     --proto: #F2C979;
     --display: 'Space Grotesk', Inter, 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
@@ -69,8 +71,8 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: #F2A98A; }
-  a:hover { color: #FFD0BC; }
+  a { color: var(--text-2); text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+  a:hover { color: var(--text); text-decoration-color: var(--accent); }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
   .zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; }
@@ -90,19 +92,27 @@
   .brand-name > span { font-size: 13px; color: var(--muted); }
   .brand-name strong.zh-strong { font-family: var(--serif-zh); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; }
   .brand-name > span[lang="en"] { font-family: var(--display); letter-spacing: 0.02em; }
-  .lang-li { margin-left: 4px; }
+  nav { margin-left: auto; }
   .lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; overflow: hidden; }
   .lang-switch button { appearance: none; border: 0; margin: 0; min-height: 44px; min-width: 52px; padding: 8px 12px; background: transparent; color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; }
   .lang-switch button[lang="en"] { font-family: var(--display); }
   .lang-switch button + button { border-left: 1px solid rgba(255,255,255,0.22); }
   .lang-switch button:hover { color: var(--text); background: rgba(255,255,255,0.06); }
-  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--ground); font-weight: 600; }
+  .lang-switch button[aria-pressed="true"] { background: var(--text); color: var(--ground); font-weight: 600; }
   .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; text-decoration: none; color: var(--text-2); font-size: 15px; }
   nav a:hover { color: var(--text); }
   nav a .zh { color: var(--faint); }
   nav a.gh { border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; color: var(--text); margin-left: 4px; }
+  @media (max-width: 760px) {
+    .bar { padding-top: 14px; padding-bottom: 6px; row-gap: 8px; }
+    nav { order: 3; flex: none; width: calc(100% + 2 * var(--pad)); min-width: 0; margin: 0 calc(var(--pad) * -1); }
+    nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--pad) - 10px); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { white-space: nowrap; padding: 8px 10px; }
+    .brand { flex: 1 1 auto; }
+  }
 
   /* Hero */
   .hero {
@@ -113,7 +123,17 @@
     background-size: 48px 48px;
     background-position: center top;
   }
-  .hero .wrap { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(72px, 10vw, 128px); display: flex; flex-direction: column; gap: 36px; }
+  .hero .wrap { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(72px, 10vw, 128px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+  .hero-main { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+  .hero-art { display: none; }
+  @media (min-width: 1180px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) auto; }
+    .hero-art { display: grid; grid-template-columns: repeat(3, 104px); gap: 14px; list-style: none; margin: 0; padding: 0; transform: rotate(-3deg); }
+    .hero-art li:nth-child(3n+2) { margin-top: 28px; }
+    .hero-art a { display: block; border-radius: 3px; }
+    .hero-art img { display: block; width: 104px; height: auto; aspect-ratio: 400 / 566; border-radius: 3px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 24px rgba(0,0,0,0.45); opacity: 0.9; transition: transform .15s ease, opacity .15s ease; }
+    .hero-art a:hover img, .hero-art a:focus-visible img { opacity: 1; transform: translateY(-3px); }
+  }
   .eyebrow { margin: 0; font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
   .grid-title { margin: 0; display: flex; flex-wrap: wrap; }
   .grid-title span {
@@ -140,12 +160,13 @@
 
   /* Sections */
   section.block { border-bottom: 1px solid var(--line); }
+  section.block.alt { background: var(--ground-alt); }
   section.block .wrap { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(64px, 8vw, 104px); display: flex; flex-direction: column; gap: 40px; }
   h2 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
   h2 > span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
-  h2 .acc-zh { font-family: var(--serif-zh); font-weight: 600; color: var(--accent); }
+  h2 .acc-zh { font-family: var(--serif-zh); font-weight: 600; color: var(--accent-soft); }
   h2 > .l-zh { font-family: var(--serif-zh); font-weight: 700; letter-spacing: 0.04em; }
-  h2 .acc-en { font-family: var(--display); font-weight: 600; color: var(--accent); font-size: 0.62em; letter-spacing: 0; }
+  h2 .acc-en { font-family: var(--display); font-weight: 600; color: var(--accent-soft); font-size: 0.62em; letter-spacing: 0; }
   .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
   .section-head p { margin: 0; color: var(--muted); }
   .section-head.stack { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -154,7 +175,7 @@
   /* Use in class */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
   .step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
-  .step-num { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--ground); font-family: var(--display); font-weight: 600; font-size: 17px; }
+  .step-num { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3); color: var(--text); font-family: var(--display); font-weight: 600; font-size: 17px; }
   .step h3 { margin: 4px 0 0; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.3; }
   .step h3.l-zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-weight: 700; }
   .step p { margin: 0; color: var(--text-2); text-wrap: pretty; }
@@ -174,16 +195,25 @@
   .status.live { color: var(--live); }
   .status.proto { color: var(--proto); }
   .status.proto::before { border-radius: 2px; }
-  .card h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; font-family: var(--serif-zh); font-weight: 700; font-size: 44px; line-height: 1.1; }
-  .card h3 .latin { font-family: var(--display); font-weight: 600; font-size: 0.6em; color: var(--muted); }
+  .group-h { margin: 8px 0 -16px; font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .group-h .l-zh { letter-spacing: 0.3em; }
+  .card h4 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; font-family: var(--serif-zh); font-weight: 700; font-size: 44px; line-height: 1.1; }
+  .card h4 .latin { font-family: var(--display); font-weight: 600; font-size: 0.6em; color: var(--muted); }
   .card .sub { margin: 6px 0 0; font-family: var(--display); font-size: 18px; color: var(--muted); }
   .card .desc { display: flex; flex-direction: column; gap: 8px; }
   .card .desc p { margin: 0; color: var(--text-2); text-wrap: pretty; }
   .card .sub.l-zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 17px; }
-  .card-links { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; }
+  .card-links { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 15px; }
   .card-links a { display: inline-flex; align-items: center; min-height: 44px; }
-  .card-links a.open { font-weight: 600; color: var(--accent); text-decoration: none; }
-  .card-links a.open:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .card-links a.open { padding: 0 18px; background: var(--accent); color: var(--ground); border-radius: 4px; font-weight: 600; text-decoration: none; }
+  .card-links a.open:hover { color: var(--ground); filter: brightness(1.08); }
+  .card-links .more { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; }
+  .card-links .more a { color: var(--muted); }
+  .card-links .more a:hover { color: var(--text); }
+  .note-box { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid rgba(242,201,121,0.35); background: rgba(242,201,121,0.06); border-radius: 6px; }
+  .note-box svg { flex: none; margin-top: 3px; color: var(--proto); }
+  .note-box p { margin: 0; font-size: 14px; color: var(--text-2); text-wrap: pretty; }
+  .note-box strong { color: var(--text); }
 
 
   .card-body { display: flex; flex-wrap: wrap; gap: 22px 28px; align-items: flex-start; }
@@ -197,14 +227,14 @@
 
   /* Build your own */
   .bsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; counter-reset: none; }
-  .bstep { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
-  .bstep-num { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1; color: var(--accent); }
+  .bstep { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .bstep-num { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1; color: var(--accent-soft); }
   .bstep h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.3; }
   .bstep h3.l-zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-weight: 700; }
   .bstep p { margin: 0; color: var(--text-2); font-size: 15px; text-wrap: pretty; }
   .build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px; align-items: start; }
   .brief-col { display: flex; flex-direction: column; gap: 20px; }
-  .brief { background: #1E242C; border: 1px solid rgba(255,255,255,0.12); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .brief { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
   .brief-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brief-label { margin: 0; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); }
   .copy-btn { appearance: none; min-height: 40px; padding: 6px 14px; border: 1px solid rgba(255,255,255,0.22); border-radius: 4px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
@@ -212,9 +242,9 @@
   .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .brief-text { display: flex; flex-direction: column; gap: 10px; }
   .brief-text p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); }
-  .brief-text b { color: #F2A98A; font-weight: 600; }
+  .brief-text b { color: var(--text); font-weight: 600; background: rgba(255,255,255,0.07); border-radius: 3px; padding: 0 4px; }
   .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 18px; }
-  .tip { padding-top: 14px; border-top: 2px solid var(--accent-line); display: flex; flex-direction: column; gap: 6px; }
+  .tip { padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
   .tip h4 { margin: 0; font-size: 16px; font-weight: 600; }
   .tip p { margin: 0; font-size: 14px; color: var(--muted); }
   .checklist { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px; }
@@ -222,12 +252,18 @@
   .checklist h3.l-zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-weight: 700; }
   .checklist ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
   .checklist li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-2); }
-  .checklist li svg { flex: none; margin-top: 3px; color: var(--accent); }
+  .checklist li svg { flex: none; margin-top: 3px; color: var(--accent-soft); }
 
   /* Principles */
   .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px; }
-  .principle { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 2px solid var(--accent-line); }
-  .principle .num { font-family: var(--display); font-size: 14px; color: var(--accent); }
+  .principle { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .principle .num { font-family: var(--display); font-size: 14px; color: var(--accent-soft); }
+  .more-info summary { cursor: pointer; color: var(--text); font-size: 15px; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+  .more-info summary::-webkit-details-marker { display: none; }
+  .more-info summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; font-size: 14px; line-height: 1; }
+  .more-info[open] summary::before { content: "−"; }
+  .more-info summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .more-info p { margin-top: 4px; font-size: 15px; }
   .principle h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.3; }
   .principle h3 .l-zh { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-weight: 700; }
   .principle p { margin: 0; color: var(--text-2); text-wrap: pretty; }
@@ -279,24 +315,24 @@
         <li><a href="#tools"><span class="l-en" lang="en">Tools</span><span class="l-zh" lang="zh-Hans">工具</span></a></li>
         <li><a href="#use"><span class="l-en" lang="en">Use in class</span><span class="l-zh" lang="zh-Hans">课堂使用</span></a></li>
         <li><a href="#build"><span class="l-en" lang="en">Build your own</span><span class="l-zh" lang="zh-Hans">自己动手做</span></a></li>
+        <li><a href="#principles"><span class="l-en" lang="en">Principles</span><span class="l-zh" lang="zh-Hans">设计理念</span></a></li>
         <li><a href="#log"><span class="l-en" lang="en">Log</span><span class="l-zh" lang="zh-Hans">更新记录</span></a></li>
         <li><a href="#about"><span class="l-en" lang="en">About</span><span class="l-zh" lang="zh-Hans">关于</span></a></li>
         <li><a class="gh" href="https://github.com/Arkdein">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
           GitHub</a></li>
-        <li class="lang-li">
-          <div class="lang-switch" role="group" aria-label="Language · 语言">
-            <button type="button" data-set="zh" lang="zh-Hans">中文</button><button type="button" data-set="en" lang="en">EN</button>
-          </div>
-        </li>
       </ul>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language · 语言">
+      <button type="button" data-set="zh" lang="zh-Hans">中文</button><button type="button" data-set="en" lang="en">EN</button>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="hero" id="top">
     <div class="wrap">
+      <div class="hero-main">
       <h1 class="grid-title" aria-label="语文 AI 实验室 · Languages AI Lab">
         <span aria-hidden="true">语</span><span aria-hidden="true">文</span><span class="ai" aria-hidden="true">AI</span><span aria-hidden="true">实</span><span aria-hidden="true">验</span><span aria-hidden="true">室</span>
       </h1>
@@ -312,6 +348,15 @@
         <a class="btn" href="#tools"><span class="l-en" lang="en">Browse the tools</span><span class="l-zh" lang="zh-Hans">浏览工具</span></a>
         <a class="text-link" href="#principles"><span class="l-en" lang="en">How the tools are built</span><span class="l-zh" lang="zh-Hans">了解设计理念</span></a>
       </div>
+      </div>
+      <ul class="hero-art" aria-label="Posters · 海报">
+        <li><a href="#t-paoding"><img src="posters/paoding-poster-thumb.jpg" alt="庖丁" width="400" height="566"></a></li>
+        <li><a href="#t-zizhen"><img src="posters/zizhen-poster-thumb.jpg" alt="字斟句酌" width="400" height="566"></a></li>
+        <li><a href="#t-ciyouji"><img src="posters/ciyouji-poster-thumb.jpg" alt="词游记" width="400" height="566"></a></li>
+        <li><a href="#t-chengyu"><img src="posters/chengyu-poster-thumb.jpg" alt="成语江湖" width="400" height="566"></a></li>
+        <li><a href="#t-xingtan"><img src="posters/xingtan-poster-thumb.jpg" alt="杏坛 ClassroomBoard" width="400" height="566"></a></li>
+        <li><a href="#t-opal"><img class="l-en" src="posters/opal-poster-en-thumb.jpg" alt="成竹 OPAL" width="400" height="566"><img class="l-zh" src="posters/opal-poster-zh-thumb.jpg" alt="成竹 OPAL" width="400" height="566"></a></li>
+      </ul>
     </div>
   </section>
 
@@ -321,16 +366,134 @@
         <h2 id="tools-h"><span class="l-en" lang="en">Tools <span class="acc-zh" lang="zh-Hans">工具</span></span><span class="l-zh" lang="zh-Hans">工具 <span class="acc-en" lang="en">Tools</span></span></h2>
         <p class="l-en" lang="en">Each tool opens in the browser and can be added to a phone's home screen.</p><p class="l-zh" lang="zh-Hans">所有工具都可直接在浏览器中打开，也可添加到手机主屏幕。</p>
       </div>
+      <h3 class="group-h"><span class="l-en" lang="en">For students</span><span class="l-zh" lang="zh-Hans">学生用</span></h3>
       <div class="cards">
-        <article class="card">
+        <article class="card" id="t-paoding">
           <div class="card-top">
-            <span class="tag l-en" lang="en">Oral exams · For teachers</span><span class="tag l-zh" lang="zh-Hans">口试 · 教师用</span>
+            <span class="tag l-en" lang="en">H2 Translation</span><span class="tag l-zh" lang="zh-Hans">H2 翻译</span>
+            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans">庖丁</span></h4>
+                <p class="sub l-en" lang="en">Páodīng · Sentence-structure analysis practice</p><p class="sub l-zh" lang="zh-Hans">层次分析练习</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">Gamified practice in <span lang="zh-Hans">层次分析</span> (immediate-constituent analysis) of Chinese and English sentences. Students cut each sentence layer by layer and label the relations, with feedback at every layer.</p><p class="l-zh" lang="zh-Hans">以闯关形式练习中英文句子的层次分析：学生逐层切分句子、标注结构关系，每一层都有针对性的反馈。</p>
+              </div>
+              <div class="note-box" role="note">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+                <p class="l-en" lang="en"><strong>For our own classes only.</strong> This version sends student names and practice records to the H2 Translation team's Google Sheet. To use <span lang="zh-Hans">庖丁</span> with other classes, email me for a version without the Sheet.</p><p class="l-zh" lang="zh-Hans"><strong>仅供本组班级使用。</strong>此版本会把学生姓名和练习记录发送到 H2 翻译教学组的 Google 表格。其他班级如需使用庖丁，请来信索取不连接表格的版本。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/paoding-poster.pdf"><img src="posters/paoding-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open" href="https://arkdein.github.io/paoding/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
+            <span class="more"><a href="https://github.com/Arkdein/paoding#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/paoding"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
+          </div>
+        </article>
+        <article class="card" id="t-zizhen">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">H2 Chinese Language &amp; Literature</span><span class="tag l-zh" lang="zh-Hans">H2 华文与文学</span>
+            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans">字斟句酌</span></h4>
+                <p class="sub l-en" lang="en">Zìzhēn jùzhuó · Classical Chinese word practice</p><p class="sub l-zh" lang="zh-Hans">文言字词练习</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">Practice for Paper 3 Q1(a) on the five prescribed classical prose texts: tap-to-gloss reading, then mock and spaced-review quizzes marked against tiered model answers.</p><p class="l-zh" lang="zh-Hans">针对试卷三第1(a)题，涵盖五篇指定古文：阅读时点击字词即可查看释义，再通过模拟测验和间隔复习回忆字义，并按分级参考答案评分。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/zizhen-poster.pdf"><img src="posters/zizhen-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open" href="https://arkdein.github.io/zizhen/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
+            <span class="more"><a href="https://github.com/Arkdein/zizhen#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/zizhen"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
+          </div>
+        </article>
+        <article class="card" id="t-ciyouji">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">H1 Chinese Language</span><span class="tag l-zh" lang="zh-Hans">H1 华文</span>
+            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans">词游记</span></h4>
+                <p class="sub l-en" lang="en">Cíyóujì · Word Journey</p><p class="sub l-zh" lang="zh-Hans">一字一站，游遍 H1 华文</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">H1 Chinese vocabulary as a journey: nine topical strands of my own grouping and an idiom bank become stops on a map, practised through spaced review, cloze, dictation and handwriting.</p><p class="l-zh" lang="zh-Hans">把 H1 华文词汇变成一段旅程：自拟的九大主题词库和成语库化作地图上的站点，通过间隔复习、填空、听写和书写来练习。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/ciyouji-poster.pdf"><img src="posters/ciyouji-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open" href="https://arkdein.github.io/ciyouji/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
+            <span class="more"><a href="https://github.com/Arkdein/ciyouji#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/ciyouji"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
+          </div>
+        </article>
+        <article class="card" id="t-chengyu">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">H1 / H2 Chinese</span><span class="tag l-zh" lang="zh-Hans">H1 / H2 华文</span>
+            <span class="status proto"><span class="l-en" lang="en">Pilot</span><span class="l-zh" lang="zh-Hans">试行中</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans">成语江湖</span></h4>
+                <p class="sub l-en" lang="en">Chéngyǔ Jiānghú · The Idiom Adventure</p><p class="sub l-zh" lang="zh-Hans">武侠成语闯关</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">A <span lang="zh-Hans">武侠</span> rogue-lite for mastering <span lang="zh-Hans">成语</span>: students recall each idiom from its meaning and handwrite it in correct stroke order on the way to a <span lang="zh-Hans">心魔</span> boss. Missed idioms return through spaced repetition.</p><p class="l-zh" lang="zh-Hans">武侠题材的闯关游戏：学生根据释义回想成语，按正确笔顺手写，一路闯关直至挑战心魔。答错的成语会按间隔复习再次出现。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/chengyu-poster.pdf"><img src="posters/chengyu-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open" href="https://arkdein.github.io/chengyu-jianghu/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
+            <span class="more"><a href="https://github.com/Arkdein/chengyu-jianghu#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/chengyu-jianghu"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a><a href="posters/chengyu-poster-print-A3.pdf" download><span class="l-en" lang="en">A3 print poster</span><span class="l-zh" lang="zh-Hans">A3 印刷版海报</span></a></span>
+          </div>
+        </article>
+      </div>
+      <h3 class="group-h"><span class="l-en" lang="en">For teachers</span><span class="l-zh" lang="zh-Hans">教师用</span></h3>
+      <div class="cards">
+        <article class="card" id="t-xingtan">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">Classroom display</span><span class="tag l-zh" lang="zh-Hans">课堂展示</span>
+            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans">杏坛</span><span class="latin" lang="en">ClassroomBoard</span></h4>
+                <p class="sub l-en" lang="en">Xìngtán · A board for running lessons</p><p class="sub l-zh" lang="zh-Hans">上课用的展示板</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">A display board for running lessons: timer, name picker, groups, polls, a <span lang="zh-Hans">田字格</span> whiteboard, dictation, stroke order and more. Class lists stay in the teacher's own browser.</p><p class="l-zh" lang="zh-Hans">上课用的展示板，提供计时器、随机点名、分组、投票、田字格白板、听写、笔顺等功能。班级名单只保存在老师自己的浏览器里。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/xingtan-poster.pdf"><img src="posters/xingtan-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open" href="https://arkdein.github.io/xingtan/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
+            <span class="more"><a href="https://arkdein.github.io/xingtan/guide.html"><span class="l-en" lang="en">User guide</span><span class="l-zh" lang="zh-Hans">使用指南</span></a><a href="https://github.com/Arkdein/xingtan"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
+          </div>
+        </article>
+        <article class="card" id="t-opal">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">Oral exams</span><span class="tag l-zh" lang="zh-Hans">口试</span>
             <span class="status proto"><span class="l-en" lang="en">Trial · Mar 2027</span><span class="l-zh" lang="zh-Hans">2027年3月试行</span></span>
           </div>
           <div class="card-body">
             <div class="card-text">
               <div>
-                <h3><span lang="zh-Hans">成竹</span> OPAL</h3>
+                <h4><span lang="zh-Hans">成竹</span> OPAL</h4>
                 <p class="sub l-en" lang="en">Oral Preparation &amp; Assessment Launcher</p><p class="sub l-zh" lang="zh-Hans">校内口试准备室系统</p>
               </div>
               <div class="desc">
@@ -341,136 +504,14 @@
           </div>
           <div class="card-links">
             <a class="open" href="https://bit.ly/opal-promo"><span class="l-en" lang="en">Watch the video →</span><span class="l-zh" lang="zh-Hans">观看介绍视频 →</span></a>
-            <a href="https://bit.ly/opal-guide"><span class="l-en" lang="en">Step-by-step guide (video)</span><span class="l-zh" lang="zh-Hans">操作教程（视频）</span></a>
-            <a href="posters/opal-poster-en.pdf" download><span class="l-en" lang="en">Download poster (English)</span><span class="l-zh" lang="zh-Hans">下载海报（英文版）</span></a>
-            <a href="posters/opal-poster-zh.pdf" download><span class="l-en" lang="en">Download poster (Chinese)</span><span class="l-zh" lang="zh-Hans">下载海报（中文版）</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">H1 / H2 Chinese</span><span class="tag l-zh" lang="zh-Hans">H1 / H2 华文</span>
-            <span class="status proto"><span class="l-en" lang="en">Pilot</span><span class="l-zh" lang="zh-Hans">试行中</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h3><span lang="zh-Hans">成语江湖</span></h3>
-                <p class="sub l-en" lang="en">Chéngyǔ Jiānghú · The Idiom Adventure</p><p class="sub l-zh" lang="zh-Hans">武侠成语闯关</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">A <span lang="zh-Hans">武侠</span> rogue-lite for mastering <span lang="zh-Hans">成语</span>. Students recall each idiom from its meaning and handwrite every character in correct stroke order, through crossword duels, inns and chance encounters to a <span lang="zh-Hans">心魔</span> boss. Missed idioms come back through spaced repetition; banked <span lang="zh-Hans">内力</span> buys skills from three <span lang="zh-Hans">武学秘籍</span>, and an opt-in class leaderboard keeps things lively.</p><p class="l-zh" lang="zh-Hans">武侠题材的闯关游戏，帮助学生掌握成语。学生根据释义回想成语，并按正确笔顺手写每一个字，一路经过比武填字、客栈与奇遇，最后挑战心魔。答错的成语会按间隔复习再次出现；积攒的内力可在三本武学秘籍中修炼技能，自愿参加的班级排行榜让江湖更热闹。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/chengyu-poster.pdf"><img src="posters/chengyu-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="https://arkdein.github.io/chengyu-jianghu/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
-            <a href="https://github.com/Arkdein/chengyu-jianghu#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a>
-            <a href="posters/chengyu-poster-print-A3.pdf" download><span class="l-en" lang="en">Download poster (A3 print)</span><span class="l-zh" lang="zh-Hans">下载海报（A3 印刷版）</span></a>
-            <a href="https://github.com/Arkdein/chengyu-jianghu"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">H2 Translation</span><span class="tag l-zh" lang="zh-Hans">H2 翻译</span>
-            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h3><span lang="zh-Hans">庖丁</span></h3>
-                <p class="sub l-en" lang="en">Páodīng · Sentence-structure analysis practice</p><p class="sub l-zh" lang="zh-Hans">层次分析练习</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">Gamified practice in <span lang="zh-Hans">层次分析</span> (immediate-constituent analysis) of Chinese and English sentences. Students cut a sentence layer by layer and label each relation, with targeted feedback at every layer, a mistakes book and a PDF learning record for the teacher.</p><p class="l-zh" lang="zh-Hans">以闯关形式练习中英文句子的层次分析：学生逐层切分句子并标注结构关系，每一层都有针对性的反馈。另设错题本，还可导出 PDF 学习记录交给老师。</p><p class="l-en" lang="en"><strong>For our own classes only:</strong> this version sends student names and practice records to the H2 Translation team's Google Sheet. To use <span lang="zh-Hans">庖丁</span> with other classes, email me for a version without the Sheet.</p><p class="l-zh" lang="zh-Hans"><strong>仅供本组班级使用：</strong>此版本会把学生姓名和练习记录发送到 H2 翻译教学组的 Google 表格。其他班级如需使用庖丁，请来信索取不连接表格的版本。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/paoding-poster.pdf"><img src="posters/paoding-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="https://arkdein.github.io/paoding/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
-            <a href="https://github.com/Arkdein/paoding#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a>
-            <a href="posters/paoding-poster.pdf" download><span class="l-en" lang="en">Download poster</span><span class="l-zh" lang="zh-Hans">下载海报</span></a>
-            <a href="https://github.com/Arkdein/paoding"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">H2 Chinese Language &amp; Literature</span><span class="tag l-zh" lang="zh-Hans">H2 华文与文学</span>
-            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h3><span lang="zh-Hans">字斟句酌</span></h3>
-                <p class="sub l-en" lang="en">Zìzhēn jùzhuó · Classical Chinese word practice</p><p class="sub l-zh" lang="zh-Hans">文言字词练习</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">Practice for Paper 3 Q1(a) across the five prescribed classical prose texts: read with tap-to-gloss, then recall meanings in mock and spaced-review quizzes. Answers are marked against tiered model answers, and students email a PDF report to the teacher.</p><p class="l-zh" lang="zh-Hans">针对试卷三第1(a)题，涵盖五篇指定古文。学生先阅读原文，点击字词即可查看释义；再在模拟测验和间隔复习中回忆字义。答案按分级参考答案批改，学生可将 PDF 学习记录电邮给老师。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/zizhen-poster.pdf"><img src="posters/zizhen-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="https://arkdein.github.io/zizhen/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
-            <a href="https://github.com/Arkdein/zizhen#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a>
-            <a href="posters/zizhen-poster.pdf" download><span class="l-en" lang="en">Download poster</span><span class="l-zh" lang="zh-Hans">下载海报</span></a>
-            <a href="https://github.com/Arkdein/zizhen"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">H1 Chinese Language</span><span class="tag l-zh" lang="zh-Hans">H1 华文</span>
-            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h3><span lang="zh-Hans">词游记</span></h3>
-                <p class="sub l-en" lang="en">Cíyóujì · Word Journey</p><p class="sub l-zh" lang="zh-Hans">一字一站，游遍 H1 华文</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">H1 Chinese vocabulary as a journey: nine topical strands of my own grouping and an idiom bank become stops on a map, practised through spaced review, cloze, dictation and handwriting. It runs entirely in the student's browser, with no account and no server.</p><p class="l-zh" lang="zh-Hans">把 H1 华文词汇变成一段旅程：自拟的九大主题词库和成语库化作地图上的一个个站点，通过间隔复习、填空、听写和书写来练习。完全在学生的浏览器中运行，无需账号，也不依赖服务器。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/ciyouji-poster.pdf"><img src="posters/ciyouji-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="https://arkdein.github.io/ciyouji/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
-            <a href="https://github.com/Arkdein/ciyouji#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a>
-            <a href="posters/ciyouji-poster.pdf" download><span class="l-en" lang="en">Download poster</span><span class="l-zh" lang="zh-Hans">下载海报</span></a>
-            <a href="https://github.com/Arkdein/ciyouji"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">For teachers · Classroom display</span><span class="tag l-zh" lang="zh-Hans">教师用 · 课堂展示</span>
-            <span class="status live"><span class="l-en" lang="en">In use</span><span class="l-zh" lang="zh-Hans">使用中</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h3><span lang="zh-Hans">杏坛</span><span class="latin" lang="en">ClassroomBoard</span></h3>
-                <p class="sub l-en" lang="en">Xìngtán · A board for running lessons</p><p class="sub l-zh" lang="zh-Hans">上课用的展示板</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">A classroom display board with a timer, name picker, groups, polls, thinking routines, a whiteboard with <span lang="zh-Hans">田字格</span>, dictation, stroke order and more. Class lists and layouts stay in the teacher's own browser.</p><p class="l-zh" lang="zh-Hans">课堂展示板，提供计时器、随机点名、分组、投票、思维常规、田字格白板、听写、笔顺等功能。班级名单和版面只保存在老师自己的浏览器里。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/xingtan-poster.pdf"><img src="posters/xingtan-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="https://arkdein.github.io/xingtan/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
-            <a href="https://arkdein.github.io/xingtan/guide.html"><span class="l-en" lang="en">User guide</span><span class="l-zh" lang="zh-Hans">使用指南</span></a>
-            <a href="posters/xingtan-poster.pdf" download><span class="l-en" lang="en">Download poster</span><span class="l-zh" lang="zh-Hans">下载海报</span></a>
-            <a href="https://github.com/Arkdein/xingtan"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a>
+            <span class="more"><a href="https://bit.ly/opal-guide"><span class="l-en" lang="en">Step-by-step guide (video)</span><span class="l-zh" lang="zh-Hans">操作教程（视频）</span></a></span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="block" id="use" aria-labelledby="use-h">
+  <section class="block alt" id="use" aria-labelledby="use-h">
     <div class="wrap">
       <div class="section-head stack">
         <h2 id="use-h"><span class="l-en" lang="en">Use them in your class <span class="acc-zh" lang="zh-Hans">带进你的课堂</span></span><span class="l-zh" lang="zh-Hans">带进你的课堂 <span class="acc-en" lang="en">Use them in your class</span></span></h2>
@@ -547,14 +588,18 @@
     </div>
   </section>
 
-  <section class="block" id="principles" aria-labelledby="principles-h">
+  <section class="block alt" id="principles" aria-labelledby="principles-h">
     <div class="wrap">
       <h2 id="principles-h"><span class="l-en" lang="en">How they are built <span class="acc-zh" lang="zh-Hans">设计理念</span></span><span class="l-zh" lang="zh-Hans">设计理念 <span class="acc-en" lang="en">How they are built</span></span></h2>
       <div class="principles">
         <div class="principle">
           <span class="num">01</span>
           <h3><span class="l-en" lang="en">Student data kept to a minimum</span><span class="l-zh" lang="zh-Hans">尽量少收集学生资料</span></h3>
-          <p class="l-en" lang="en">No accounts. Progress is saved in each student's own browser. The one exception is <span lang="zh-Hans">庖丁</span>: students enter their name and class on first use, and their practice activity and any <span lang="zh-Hans">问老师</span> (Ask the teacher) questions go to a Google Sheet that only the H2 Translation teaching team can open. The app tells students this before they start, and the records are deleted when the cohort finishes JC2. PDF learning records are made on the student's own device and leave it only if the student sends them. Visits to this site are counted anonymously with GoatCounter, with no cookies and no personal data.</p><p class="l-zh" lang="zh-Hans">无需注册账号，学习进度保存在每位学生自己的浏览器里。唯一的例外是庖丁：学生首次使用时须填写姓名和班级，练习记录以及通过“问老师”提出的问题会发送到仅限 H2 翻译教学组查看的 Google 表格。应用会事先告知学生，记录在该届学生修完 JC2 后删除。PDF 学习记录在学生自己的设备上生成，只有学生主动发送才会离开设备。本站以 GoatCounter 匿名统计访问量，不使用 Cookie，也不收集个人资料。</p>
+          <p class="l-en" lang="en">No accounts: progress stays on each student's own device. The one exception is <span lang="zh-Hans">庖丁</span>, which sends some records to the teaching team.</p><p class="l-zh" lang="zh-Hans">无需账号，学习进度留在学生自己的设备上。唯一的例外是庖丁，部分记录会发送给教学组。</p>
+          <details class="more-info">
+            <summary><span class="l-en" lang="en">How student data is handled</span><span class="l-zh" lang="zh-Hans">学生资料如何处理</span></summary>
+            <p class="l-en" lang="en">In <span lang="zh-Hans">庖丁</span>, students enter their name and class on first use, and their practice activity and any <span lang="zh-Hans">问老师</span> (Ask the teacher) questions go to a Google Sheet that only the H2 Translation teaching team can open. The app tells students this before they start, and the records are deleted when the cohort finishes JC2. PDF learning records are made on the student's own device and leave it only if the student sends them. Visits to this site are counted anonymously with GoatCounter, with no cookies and no personal data.</p><p class="l-zh" lang="zh-Hans">在庖丁中，学生首次使用时须填写姓名和班级，练习记录以及通过“问老师”提出的问题会发送到仅限 H2 翻译教学组查看的 Google 表格。应用会事先告知学生，记录在该届学生修完 JC2 后删除。PDF 学习记录在学生自己的设备上生成，只有学生主动发送才会离开设备。本站以 GoatCounter 匿名统计访问量，不使用 Cookie，也不收集个人资料。</p>
+          </details>
         </div>
         <div class="principle">
           <span class="num">02</span>
@@ -574,7 +619,7 @@
     <div class="wrap">
       <h2 id="log-h"><span class="l-en" lang="en">Log <span class="acc-zh" lang="zh-Hans">更新记录</span></span><span class="l-zh" lang="zh-Hans">更新记录 <span class="acc-en" lang="en">Log</span></span></h2>
       <ol class="log">
-        <li><span class="date l-en" lang="en">7 Dec 2026</span><span class="date l-zh" lang="zh-Hans">2026年12月7日</span><span class="tool"><span lang="zh-Hans">成竹</span> OPAL</span><span class="note l-en" lang="en">Added to the Lab ahead of its March 2027 trial, with posters and two videos.</span><span class="note l-zh" lang="zh-Hans">加入实验室，附海报和两段视频，将于2027年3月试行。</span></li><li><span class="date l-en" lang="en">11 Nov 2026</span><span class="date l-zh" lang="zh-Hans">2026年11月11日</span><span class="tool"><span lang="zh-Hans">成语江湖</span></span><span class="note l-en" lang="en">Added to the Lab as a pilot for H1 and H2 Chinese students.</span><span class="note l-zh" lang="zh-Hans">加入实验室，供 H1、H2 华文学生试行。</span></li><li><span class="date l-en" lang="en">Nov 2026</span><span class="date l-zh" lang="zh-Hans">2026年11月</span><span class="tool l-en" lang="en"><span lang="zh-Hans">杏坛</span> ClassroomBoard</span><span class="tool l-zh" lang="zh-Hans">杏坛</span><span class="note l-en" lang="en">Now in classroom use.</span><span class="note l-zh" lang="zh-Hans">已投入课堂使用。</span></li><li><span class="date l-en" lang="en">22 Oct 2026</span><span class="date l-zh" lang="zh-Hans">2026年10月22日</span><span class="tool"><span lang="zh-Hans">字斟句酌</span></span><span class="note l-en" lang="en">Launched to H2 Chinese Language &amp; Literature students.</span><span class="note l-zh" lang="zh-Hans">面向 H2 华文与文学学生推出。</span></li>
+        <li><span class="date l-en" lang="en">Dec 2026</span><span class="date l-zh" lang="zh-Hans">2026年12月</span><span class="tool"><span lang="zh-Hans">成竹</span> OPAL</span><span class="note l-en" lang="en">Added to the Lab ahead of its March 2027 trial, with posters and two videos.</span><span class="note l-zh" lang="zh-Hans">加入实验室，附海报和两段视频，将于2027年3月试行。</span></li><li><span class="date l-en" lang="en">Nov 2026</span><span class="date l-zh" lang="zh-Hans">2026年11月</span><span class="tool"><span lang="zh-Hans">成语江湖</span></span><span class="note l-en" lang="en">Added to the Lab as a pilot for H1 and H2 Chinese students.</span><span class="note l-zh" lang="zh-Hans">加入实验室，供 H1、H2 华文学生试行。</span></li><li><span class="date l-en" lang="en">Nov 2026</span><span class="date l-zh" lang="zh-Hans">2026年11月</span><span class="tool l-en" lang="en"><span lang="zh-Hans">杏坛</span> ClassroomBoard</span><span class="tool l-zh" lang="zh-Hans">杏坛</span><span class="note l-en" lang="en">Now in classroom use.</span><span class="note l-zh" lang="zh-Hans">已投入课堂使用。</span></li><li><span class="date l-en" lang="en">Oct 2026</span><span class="date l-zh" lang="zh-Hans">2026年10月</span><span class="tool"><span lang="zh-Hans">字斟句酌</span></span><span class="note l-en" lang="en">Launched to H2 Chinese Language &amp; Literature students.</span><span class="note l-zh" lang="zh-Hans">面向 H2 华文与文学学生推出。</span></li>
       </ol>
     </div>
   </section>
