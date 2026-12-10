@@ -112,7 +112,7 @@
   .brand-name > span { font-size: 13px; color: var(--muted); }
   .brand-name strong.zh-strong { font-family: var(--serif-zh); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; }
   .brand-name > span[lang="en"] { font-family: var(--display); letter-spacing: 0.02em; }
-  nav { margin-left: auto; }
+  header nav { margin-left: auto; }
   .lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
   .lang-switch button { appearance: none; border: 0; margin: 0; min-height: 44px; min-width: 52px; padding: 8px 12px; background: transparent; color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; }
   .lang-switch button[lang="en"] { font-family: var(--display); }
@@ -120,17 +120,17 @@
   .lang-switch button:hover { color: var(--text); background: var(--hover); }
   .lang-switch button[aria-pressed="true"] { background: var(--text); color: var(--ground); font-weight: 600; }
   .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-  nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; text-decoration: none; color: var(--text-2); font-size: 15px; }
-  nav a:hover { color: var(--text); }
-  nav a .zh { color: var(--faint); }
-  nav a.gh { border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); margin-left: 4px; }
+  header nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  header nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; text-decoration: none; color: var(--text-2); font-size: 15px; }
+  header nav a:hover { color: var(--text); }
+  header nav a .zh { color: var(--faint); }
+  header nav a.gh { border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); margin-left: 4px; }
   @media (max-width: 760px) {
     .bar { padding-top: 14px; padding-bottom: 6px; row-gap: 8px; }
-    nav { order: 3; flex: none; width: calc(100% + 2 * var(--pad)); min-width: 0; margin: 0 calc(var(--pad) * -1); }
-    nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--pad) - 10px); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav a { white-space: nowrap; padding: 8px 10px; }
+    header nav { order: 3; flex: none; width: calc(100% + 2 * var(--pad)); min-width: 0; margin: 0 calc(var(--pad) * -1); }
+    header nav ul { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--pad) - 10px); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    header nav ul::-webkit-scrollbar { display: none; }
+    header nav a { white-space: nowrap; padding: 8px 10px; }
     .brand { flex: 1 1 auto; }
   }
 
@@ -145,7 +145,7 @@
   }
   .hero .wrap { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(72px, 10vw, 128px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
   .hero-main { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
-  .tool-index ul { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 14px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .tool-index ul { list-style: none; margin: 0; padding: 0 0 6px; display: flex; align-items: start; gap: 14px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   .tool-index li { flex: 0 0 108px; text-wrap: wrap; }
   .tool-index a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; text-decoration: none; color: var(--text); border-radius: 4px; }
   .tool-index img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 566; margin-bottom: 6px; border-radius: 3px; border: 1px solid var(--line); box-shadow: 0 8px 20px var(--shadow); transition: transform .15s ease; }
@@ -231,6 +231,9 @@
   .card-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .card-links a.open { padding: 0 18px; background: var(--accent); color: var(--on-accent); border-radius: 4px; font-weight: 600; text-decoration: none; }
   .card-links a.open:hover { color: var(--on-accent); filter: brightness(0.92); }
+  .card-links a.open.alt { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .card-links a.open.alt:hover { color: var(--on-accent); background: var(--accent); filter: none; }
+  .card-links .more a { min-width: 44px; justify-content: center; }
   .card-links .more { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; }
   .card-links .more a { color: var(--muted); }
   .card-links .more a:hover { color: var(--text); }
@@ -296,8 +299,8 @@
   .more-info summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .more-info p { margin-top: 4px; font-size: 15px; }
   .build-more > summary { font-size: 16px; }
-  .build-more[open] { display: flex; flex-direction: column; gap: 24px; }
-  .build-more .bsteps { margin-top: 8px; }
+  .build-more .bsteps { margin-top: 16px; }
+  .build-more .build-grid { margin-top: 24px; }
   .principle h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.3; }
   .principle h3 .l-zh { font-family: var(--font-zh); font-weight: 700; }
   .principle p { margin: 0; color: var(--text-2); text-wrap: pretty; }
@@ -385,11 +388,11 @@
       </div>
       <nav class="tool-index" aria-label="Tools · 工具">
         <ul>
-          <li><a href="https://arkdein.github.io/zizhen/"><img src="posters/zizhen-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">字斟句酌</span></span><span class="ti-what l-en" lang="en">Classical words</span><span class="ti-what l-zh" lang="zh-Hans">文言字词</span></a></li>
-          <li><a href="https://arkdein.github.io/ciyouji/"><img src="posters/ciyouji-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">词游记</span></span><span class="ti-what l-en" lang="en">H1 vocabulary</span><span class="ti-what l-zh" lang="zh-Hans">H1 词汇</span></a></li>
-          <li><a href="https://arkdein.github.io/chengyu-jianghu/"><img src="posters/chengyu-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">成语江湖</span></span><span class="ti-what l-en" lang="en">Idiom game</span><span class="ti-what l-zh" lang="zh-Hans">成语闯关</span></a></li>
-          <li><a href="https://arkdein.github.io/xingtan/"><img src="posters/xingtan-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">杏坛</span></span><span class="ti-what l-en" lang="en">Class display</span><span class="ti-what l-zh" lang="zh-Hans">课堂展示板</span></a></li>
+          <li><a href="#t-zizhen"><img src="posters/zizhen-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">字斟句酌</span></span><span class="ti-what l-en" lang="en">Classical words</span><span class="ti-what l-zh" lang="zh-Hans">文言字词</span></a></li>
+          <li><a href="#t-ciyouji"><img src="posters/ciyouji-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">词游记</span></span><span class="ti-what l-en" lang="en">H1 vocabulary</span><span class="ti-what l-zh" lang="zh-Hans">H1 词汇</span></a></li>
+          <li><a href="#t-chengyu"><img src="posters/chengyu-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">成语江湖</span></span><span class="ti-what l-en" lang="en">Idiom game</span><span class="ti-what l-zh" lang="zh-Hans">成语闯关</span></a></li>
           <li><a href="#t-paoding"><img src="posters/paoding-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">庖丁</span></span><span class="ti-what l-en" lang="en">Our classes only</span><span class="ti-what l-zh" lang="zh-Hans">仅限本组班级</span></a></li>
+          <li><a href="#t-xingtan"><img src="posters/xingtan-poster-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans"><span class="nw">杏坛</span></span><span class="ti-what l-en" lang="en">Class display</span><span class="ti-what l-zh" lang="zh-Hans">课堂展示板</span></a></li>
           <li><a href="#t-opal"><img class="l-en" src="posters/opal-poster-en-thumb.jpg" alt="" width="400" height="566"><img class="l-zh" src="posters/opal-poster-zh-thumb.jpg" alt="" width="400" height="566"><span class="ti-name" lang="zh-Hans">成竹 OPAL</span><span class="ti-what l-en" lang="en">Coming Mar 2027</span><span class="ti-what l-zh" lang="zh-Hans">2027年3月推出</span></a></li>
         </ul>
       </nav>
@@ -404,32 +407,6 @@
       </div>
       <h3 class="group-h"><span class="l-en" lang="en">For students</span><span class="l-zh" lang="zh-Hans">学生用</span></h3>
       <div class="cards">
-        <article class="card" id="t-paoding">
-          <div class="card-top">
-            <span class="tag l-en" lang="en">H2 Translation</span><span class="tag l-zh" lang="zh-Hans">H2 翻译</span>
-            <span class="status own"><span class="l-en" lang="en">Our classes only</span><span class="l-zh" lang="zh-Hans">仅限本组班级</span></span>
-          </div>
-          <div class="card-body">
-            <div class="card-text">
-              <div>
-                <h4><span lang="zh-Hans"><span class="nw">庖丁</span></span></h4>
-                <p class="sub l-en" lang="en">Páodīng · Sentence-structure analysis practice</p><p class="sub l-zh" lang="zh-Hans">层次分析练习</p>
-              </div>
-              <div class="desc">
-                <p class="l-en" lang="en">Gamified practice in <span lang="zh-Hans">层次分析</span> (immediate-constituent analysis) of Chinese and English sentences. Students cut each sentence layer by layer and label the relations, with feedback at every layer.</p><p class="l-zh" lang="zh-Hans">以闯关形式练习中英文句子的层次分析：学生逐层切分句子、标注结构关系，每一层都有针对性的反馈。</p>
-              </div>
-              <div class="note-box" role="note">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
-                <p class="l-en" lang="en"><strong>For our own classes only.</strong> This version sends student names and practice records to the H2 Translation team's Google Sheet. To use <span lang="zh-Hans"><span class="nw">庖丁</span></span> with other classes, email me for a version without the Sheet.</p><p class="l-zh" lang="zh-Hans"><strong>仅供本组班级使用。</strong>此版本会把学生姓名和练习记录发送到 H2 翻译教学组的 Google 表格。其他班级如需使用<span class="nw">庖丁</span>，请来信索取不连接表格的版本。</p>
-              </div>
-            </div>
-            <a class="poster" href="posters/paoding-poster.pdf"><img src="posters/paoding-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
-          </div>
-          <div class="card-links">
-            <a class="open" href="mailto:hongyaotong@gmail.com?subject=Paoding%20open%20version"><span class="l-en" lang="en">Request the open version →</span><span class="l-zh" lang="zh-Hans">索取开放版本 →</span></a>
-            <span class="more"><a href="https://arkdein.github.io/paoding/"><span class="l-en" lang="en">Open app (our classes)</span><span class="l-zh" lang="zh-Hans">打开应用（本组班级）</span></a><a href="https://github.com/Arkdein/paoding#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/paoding"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
-          </div>
-        </article>
         <article class="card" id="t-zizhen">
           <div class="card-top">
             <span class="tag l-en" lang="en">H2 Chinese Language &amp; Literature</span><span class="tag l-zh" lang="zh-Hans">H2 华文与文学</span>
@@ -497,6 +474,32 @@
             <a class="open" href="https://arkdein.github.io/chengyu-jianghu/"><span class="l-en" lang="en">Open app →</span><span class="l-zh" lang="zh-Hans">打开应用 →</span></a>
             <span class="short"><a href="https://tinyurl.com/chengyujianghu">tinyurl.com/chengyujianghu</a><button type="button" class="copy-link" data-copy-text="https://tinyurl.com/chengyujianghu"><span class="l-en" lang="en">Copy link<span class="vh"> tinyurl.com/chengyujianghu</span></span><span class="l-zh" lang="zh-Hans">复制链接<span class="vh"> tinyurl.com/chengyujianghu</span></span></button></span>
             <span class="more"><a href="https://github.com/Arkdein/chengyu-jianghu#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/chengyu-jianghu"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a><a href="posters/chengyu-poster-print-A3.pdf" download><span class="l-en" lang="en">A3 print poster</span><span class="l-zh" lang="zh-Hans">A3 印刷版海报</span></a></span>
+          </div>
+        </article>
+        <article class="card" id="t-paoding">
+          <div class="card-top">
+            <span class="tag l-en" lang="en">H2 Translation</span><span class="tag l-zh" lang="zh-Hans">H2 翻译</span>
+            <span class="status own"><span class="l-en" lang="en">Our classes only</span><span class="l-zh" lang="zh-Hans">仅限本组班级</span></span>
+          </div>
+          <div class="card-body">
+            <div class="card-text">
+              <div>
+                <h4><span lang="zh-Hans"><span class="nw">庖丁</span></span></h4>
+                <p class="sub l-en" lang="en">Páodīng · Sentence-structure analysis practice</p><p class="sub l-zh" lang="zh-Hans">层次分析练习</p>
+              </div>
+              <div class="desc">
+                <p class="l-en" lang="en">Gamified practice in <span lang="zh-Hans">层次分析</span> (immediate-constituent analysis) of Chinese and English sentences. Students cut each sentence layer by layer and label the relations, with feedback at every layer.</p><p class="l-zh" lang="zh-Hans">以闯关形式练习中英文句子的层次分析：学生逐层切分句子、标注结构关系，每一层都有针对性的反馈。</p>
+              </div>
+              <div class="note-box" role="note">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+                <p class="l-en" lang="en"><strong>For our own classes only.</strong> This version sends student names and practice records to the H2 Translation team's Google Sheet. To use <span lang="zh-Hans"><span class="nw">庖丁</span></span> with other classes, email me for a version without the Sheet.</p><p class="l-zh" lang="zh-Hans"><strong>仅供本组班级使用。</strong>此版本会把学生姓名和练习记录发送到 H2 翻译教学组的 Google 表格。其他班级如需使用<span class="nw">庖丁</span>，请来信索取不连接表格的版本。</p>
+              </div>
+            </div>
+            <a class="poster" href="posters/paoding-poster.pdf"><img src="posters/paoding-poster-thumb.jpg" alt="" width="132" height="187" loading="lazy"><span class="l-en" lang="en">Poster · PDF</span><span class="l-zh" lang="zh-Hans">海报 · PDF</span></a>
+          </div>
+          <div class="card-links">
+            <a class="open alt" href="mailto:hongyaotong@gmail.com?subject=Paoding%20open%20version"><span class="l-en" lang="en">Request the open version →</span><span class="l-zh" lang="zh-Hans">索取开放版本 →</span></a>
+            <span class="more"><a href="https://arkdein.github.io/paoding/"><span class="l-en" lang="en">Open app (our classes)</span><span class="l-zh" lang="zh-Hans">打开应用（本组班级）</span></a><a href="https://github.com/Arkdein/paoding#readme"><span class="l-en" lang="en">Documentation</span><span class="l-zh" lang="zh-Hans">说明文档（英文）</span></a><a href="https://github.com/Arkdein/paoding"><span class="l-en" lang="en">Source</span><span class="l-zh" lang="zh-Hans">源代码</span></a></span>
           </div>
         </article>
       </div>
@@ -713,12 +716,16 @@
         var lang = document.documentElement.getAttribute('data-lang') === 'zh' ? 'l-zh' : 'l-en';
         var box = btn.closest('.brief').querySelector('.brief-text.' + lang);
         var text = Array.prototype.map.call(box.querySelectorAll('p'), function (p) { return p.innerText; }).join('\n');
+        var spans = btn.querySelectorAll('span');
+        if (!btn._orig) btn._orig = [spans[0].textContent, spans[1].textContent];
         function done(ok) {
-          var spans = btn.querySelectorAll('span');
-          var old = [spans[0].textContent, spans[1].textContent];
+          var live = document.getElementById('copy-status');
           spans[0].textContent = ok ? 'Copied' : 'Select and copy';
           spans[1].textContent = ok ? '已复制' : '请手动复制';
-          setTimeout(function () { spans[0].textContent = old[0]; spans[1].textContent = old[1]; }, 1800);
+          if (live) live.textContent = ok ? (lang === 'l-zh' ? '已复制说明' : 'Brief copied') : (lang === 'l-zh' ? '请手动复制说明' : 'Select the brief and copy it');
+          if (!ok) { var r = document.createRange(); r.selectNodeContents(box); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { spans[0].textContent = btn._orig[0]; spans[1].textContent = btn._orig[1]; }, ok ? 2000 : 6000);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
@@ -735,13 +742,14 @@
         var btn = this, url = btn.getAttribute('data-copy-text');
         var zh = document.documentElement.getAttribute('data-lang') === 'zh';
         var label = btn.querySelector(zh ? '.l-zh' : '.l-en');
-        var old = label.innerHTML;
+        if (label._orig === undefined) label._orig = label.innerHTML;
         function done(ok) {
           var msg = ok ? (zh ? '已复制 ' : 'Copied ') + url : (zh ? '请手动复制：' : 'Copy this link: ') + url;
           label.textContent = ok ? (zh ? '已复制' : 'Copied') : (zh ? '请手动复制' : 'Select and copy');
           if (live) live.textContent = msg;
           if (!ok) { var a = btn.parentNode.querySelector('a'); var r = document.createRange(); r.selectNodeContents(a); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-          setTimeout(function () { label.innerHTML = old; }, ok ? 2000 : 6000);
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () { label.innerHTML = label._orig; }, ok ? 2000 : 6000);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
