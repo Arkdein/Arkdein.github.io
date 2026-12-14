@@ -10,6 +10,7 @@ Landing page for Randall's (元鼎 · arkdein) classroom web tools. It links to 
 | 杏坛 · ClassroomBoard | https://arkdein.github.io/xingtan/ | [Arkdein/xingtan](https://github.com/Arkdein/xingtan) |
 | 成竹 OPAL · oral exam prep room | Staff-only; see bit.ly/opal-promo | private |
 | 成语江湖 · The Idiom Adventure | https://arkdein.github.io/chengyu-jianghu/ | [Arkdein/chengyu-jianghu](https://github.com/Arkdein/chengyu-jianghu) |
+| 旁征博引 · Case in Point | https://arkdein.github.io/case-in-point/ | [Arkdein/case-in-point](https://github.com/Arkdein/case-in-point) |
 
 ## Deploy (once, about 5 minutes)
 
