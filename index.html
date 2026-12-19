@@ -169,6 +169,14 @@
     font-size: calc(var(--cell) * 0.64); line-height: 1;
   }
   .grid-title span.ai { background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 600; font-size: calc(var(--cell) * 0.52); }
+  /* 朱批: on the first view of a visit, a red insertion mark opens 语文实验室 and AI drops in.
+     The finished title is the default state, so it stands without script or motion. */
+  .grid-title, .grid-title span { position: relative; }
+  .grid-title .ai-seal { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--accent); font: inherit; }
+  .grid-title.inserting span.ai { background: var(--surface); }
+  .grid-title.inserting .ai-seal { opacity: 0; }
+  .grid-title .caret { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+  .grid-title .caret .pen { fill: none; stroke: var(--accent); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
   .lead { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
   .lead p { margin: 0; }
   .lead .lead-main { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.35; text-wrap: pretty; }
@@ -373,8 +381,61 @@
     <div class="wrap">
       <div class="hero-main">
       <h1 class="grid-title" aria-label="语文 AI 实验室 · Languages AI Lab">
-        <span aria-hidden="true">语</span><span aria-hidden="true">文</span><span class="ai" aria-hidden="true">AI</span><span aria-hidden="true">实</span><span aria-hidden="true">验</span><span aria-hidden="true">室</span>
+        <span aria-hidden="true">语</span><span aria-hidden="true">文</span><span class="ai" aria-hidden="true"><b class="ai-seal">AI</b></span><span aria-hidden="true">实</span><span aria-hidden="true">验</span><span aria-hidden="true">室</span>
       </h1>
+      <script>
+        // 朱批 title. Plays once per visit; skipped for reduced motion and where the title wraps.
+        (function () {
+          var title = document.querySelector('.grid-title'), seal = title.querySelector('.ai-seal'), ai = seal.parentNode;
+          var running = [], guard = 0;
+          if (!title.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          try {
+            if (sessionStorage.getItem('lab-title')) return;
+          } catch (e) {}
+
+          function settle() {
+            clearTimeout(guard);
+            title.classList.remove('inserting');
+            var done = running; running = [];
+            setTimeout(function () { done.forEach(function (a) { a.cancel(); }); }, 320);
+          }
+          function run(node, frames, duration, delay, easing) {
+            var a = node.animate(frames, { duration: duration, delay: delay, easing: easing || 'linear', fill: 'both' });
+            running.push(a);
+            return a;
+          }
+          function play() {
+            var cells = Array.prototype.slice.call(title.querySelectorAll('span')), after = cells.slice(cells.indexOf(ai) + 1);
+            if (cells.some(function (c) { return c.offsetTop !== ai.offsetTop; })) return;
+            try { sessionStorage.setItem('lab-title', '1'); } catch (e) {}
+
+            title.insertAdjacentHTML('afterbegin', '<svg class="caret" viewBox="0 0 100 74" aria-hidden="true" focusable="false"><clipPath id="zhu-pi"><path d="M9 5C14 1 20 4 24 11C32 25 40 40 50 55C60 39 71 22 84 6C88 2 95 5 92 11C80 30 68 48 56 68C53 73 47 73 44 68C33 50 20 31 9 14C7 11 7 7 9 5Z"/></clipPath><path class="pen" d="M10 2L50 66L92 2" clip-path="url(#zhu-pi)" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="120"/></svg>');
+            var caret = title.querySelector('.caret'), size = ai.offsetWidth, w = size * 0.5, h = w * 0.74, y = ai.offsetTop - h - 1;
+            caret.style.width = w + 'px';
+            caret.style.height = h + 'px';
+            title.classList.add('inserting');
+
+            var gap = after[0].offsetLeft - ai.offsetLeft, ease = 'cubic-bezier(.6, 0, .2, 1)';
+            function at(x) { return 'translate(' + x + 'px,' + y + 'px)'; }
+            // 1. the mark is drawn  2. the line parts  3. AI drops in  4. the mark fades
+            run(caret.querySelector('.pen'), [{ strokeDashoffset: 120 }, { strokeDashoffset: 0 }], 340, 560, 'cubic-bezier(.4, 0, .5, 1)');
+            run(caret, [{ opacity: 1 }, { opacity: 1, offset: 0.86 }, { opacity: 0 }], 1270, 560);
+            run(caret, [{ transform: at(ai.offsetLeft - w / 2) }, { transform: at(ai.offsetLeft + (size - w) / 2) }], 420, 1140, ease);
+            after.forEach(function (c) { run(c, [{ transform: 'translateX(' + -gap + 'px)' }, { transform: 'none' }], 420, 1140, ease); });
+            run(seal, [{ transform: 'translateY(-72%)', opacity: 0 }, { opacity: 1, offset: 0.45 }, { transform: 'none', opacity: 1 }], 360, 1370, 'cubic-bezier(.3, 0, .2, 1)').onfinish = settle;
+            guard = setTimeout(settle, 3200);
+          }
+          function start() {
+            try { play(); } catch (e) { settle(); }
+          }
+          if (!document.hidden) start();
+          else document.addEventListener('visibilitychange', function seen() {
+            if (document.hidden) return;
+            document.removeEventListener('visibilitychange', seen);
+            start();
+          });
+        })();
+      </script>
       <div class="lead l-en" lang="en">
         <p class="lead-main">Small web tools for the Chinese Language classroom, built with AI's help: documented, open source and free to use.</p>
         <p class="lead-sub" lang="zh-Hans">借助 AI 为华文课堂打造的网页小工具。附<span class="nw">使用说明</span>，开源，免费使用。</p>
